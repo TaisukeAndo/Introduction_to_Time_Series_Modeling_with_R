@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Meet - グループ選択</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Meetのテーマカラー（オレンジ） */
+            --primary-color: #FF6B00;
+            --primary-gradient: linear-gradient(135deg, #FF8C00 0%, #FF3D00 100%);
+            --bg-color: #F8F9FA;
+            --card-bg: #FFFFFF;
+            --text-main: #333333;
+            --text-sub: #888888;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent; /* タップ時のデフォルトの青枠を消す */
+        }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        /* スマートフォン向けのコンテナサイズ */
+        .app-container {
+            width: 100%;
+            max-width: 430px; /* iPhone Pro Max程度の幅を上限に */
+            padding: 40px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* ヘッダー部分 */
+        .header {
+            text-align: center;
+            margin-bottom: 32px;
+            width: 100%;
+        }
+
+        .logo {
+            font-size: 42px;
+            font-weight: 700;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: var(--text-sub);
+            font-weight: 500;
+            line-height: 1.5;
+        }
+
+        /* 4x4のグリッドレイアウト */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            width: 100%;
+        }
+
+        /* ボタンのデザイン */
+        .group-btn {
+            background-color: var(--card-bg);
+            border: none;
+            border-radius: 18px;
+            aspect-ratio: 1 / 1; /* 正方形にする */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+        }
+
+        .group-btn span.label {
+            font-size: 10px;
+            color: var(--text-sub);
+            margin-bottom: 2px;
+            font-weight: 500;
+        }
+
+        .group-btn span.number {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        /* タップ（ホバー）時の美しいエフェクト */
+        .group-btn:active, .group-btn:hover {
+            transform: scale(0.92);
+            background: var(--primary-gradient);
+            box-shadow: 0 8px 16px rgba(255, 107, 0, 0.3);
+        }
+
+        .group-btn:active span.label, .group-btn:hover span.label {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .group-btn:active span.number, .group-btn:hover span.number {
+            color: #FFFFFF;
+        }
+
+        /* フッター */
+        .footer {
+            margin-top: auto;
+            padding-top: 40px;
+            font-size: 12px;
+            color: #BBBBBB;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <div class="header">
+            <div class="logo">Meet</div>
+            <div class="subtitle">
+                集まりを、もっと気軽に。<br>
+                ご自身の班の番号をタップしてください
+            </div>
+        </div>
+
+        <div class="grid-container" id="button-grid"></div>
+
+        <div class="footer">
+            &copy; 2026 Meet All rights reserved.
+        </div>
+    </div>
+
+    <script>
+        // ----------------------------------------------------
+        // 【設定】各班の遷移先URLをここに設定してください
+        // ----------------------------------------------------
+        const groupUrls = [
+            "https://example.com/group1",  // 1班のURL
+            "https://example.com/group2",  // 2班のURL
+            "https://example.com/group3",  // 3班のURL
+            "https://example.com/group4",  // 4班のURL
+            "https://example.com/group5",  // 5班のURL
+            "https://example.com/group6",  // 6班のURL
+            "https://example.com/group7",  // 7班のURL
+            "https://example.com/group8",  // 8班のURL
+            "https://example.com/group9",  // 9班のURL
+            "https://example.com/group10", // 10班のURL
+            "https://example.com/group11", // 11班のURL
+            "https://example.com/group12", // 12班のURL
+            "https://example.com/group13", // 13班のURL
+            "https://example.com/group14", // 14班のURL
+            "https://example.com/group15", // 15班のURL
+            "https://example.com/group16"  // 16班のURL
+        ];
+
+        // ----------------------------------------------------
+        // ボタンの動的生成処理（HTMLをスッキリさせるためJSで生成）
+        // ----------------------------------------------------
+        const gridContainer = document.getElementById('button-grid');
+
+        groupUrls.forEach((url, index) => {
+            const groupNumber = index + 1;
+            
+            // ボタン要素の作成
+            const button = document.createElement('a');
+            button.href = url;
+            button.className = 'group-btn';
+            
+            // 内部のテキスト（LabelとNumber）を作成
+            button.innerHTML = `
+                <span class="label">Group</span>
+                <span class="number">${groupNumber}</span>
+            `;
+            
+            // グリッドに追加
+            gridContainer.appendChild(button);
+        });
+    </script>
+</body>
+</html>
